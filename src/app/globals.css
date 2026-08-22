@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 98%;
+    --foreground: 215 25% 10%;
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 10%;
+    --primary: 173 80% 36%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 15% 94%;
+    --secondary-foreground: 215 25% 20%;
+    --muted: 210 15% 94%;
+    --muted-foreground: 215 15% 50%;
+    --accent: 173 80% 96%;
+    --accent-foreground: 173 80% 20%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 20% 90%;
+    --input: 214 20% 90%;
+    --ring: 173 80% 36%;
+    --radius: 0.5rem;
+
+    /* HMS Design Tokens */
+    --font-inter: "Inter", system-ui, -apple-system, sans-serif;
+    --header-height: 60px;
+  }
+
+  * {
+    @apply border-border box-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1 {
+    @apply text-xl font-bold tracking-tight text-slate-900;
+  }
+  h2 {
+    @apply text-base font-semibold tracking-tight text-slate-800;
+  }
+  h3 {
+    @apply text-sm font-semibold text-slate-700;
+  }
+
+  /* Accessible focus outline */
+  :focus-visible {
+    @apply outline-none ring-2 ring-teal-400 ring-offset-1;
+  }
+
+  /* Print — hide navigation chrome */
+  @media print {
+    .print\:hidden {
+      display: none !important;
+    }
+    body {
+      background: white;
+    }
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Thin scrollbar for sidebar and overflow panels */
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme("colors.slate.200") transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: theme("colors.slate.200");
+    border-radius: 4px;
+  }
+
+  /* Clinical content area */
+  .page-container {
+    @apply p-6 max-w-[1400px];
+  }
+
+  /* Animated gradient badge */
+  .badge-pulse {
+    animation: badge-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  @keyframes badge-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  /* Table row hover states */
+  .table-row-hover:hover {
+    @apply bg-slate-50/80;
+  }
+}

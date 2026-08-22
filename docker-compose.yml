@@ -1,0 +1,60 @@
+version: "3.8"
+
+services:
+  # ----------------------------------------------------------------------------
+  # PostgreSQL 16 Database
+  # ----------------------------------------------------------------------------
+  postgres:
+    image: postgres:16-alpine
+    container_name: hms-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: hms_prod
+      POSTGRES_USER: hms_admin
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-ChangeThisStrongPassword123!}
+    volumes:
+      - hms_pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hms_admin -d hms_prod"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - hms-network
+
+  # ----------------------------------------------------------------------------
+  # HMS Next.js Application
+  # ----------------------------------------------------------------------------
+  hms-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: hms-application
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - DATABASE_URL=postgresql://hms_admin:${DB_PASSWORD:-ChangeThisStrongPassword123!}@postgres:5432/hms_prod?sslmode=disable
+      - AUTH_SECRET=${AUTH_SECRET:-default-production-auth-secret-change-this-now-1234567890}
+      - NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks:
+      - hms-network
+
+networks:
+  hms-network:
+    driver: bridge
+
+volumes:
+  hms_pgdata:
+    driver: local

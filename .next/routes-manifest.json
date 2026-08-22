@@ -1,0 +1,491 @@
+{
+  "version": 3,
+  "pages404": true,
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-XSS-Protection",
+          "value": "1; mode=block"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), browsing-topics=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.unsplash.com https://ui-avatars.com; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains; preload"
+        }
+      ],
+      "regex": "^(?:/(.*))(?:/)?$"
+    }
+  ],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/api/v1/billing/invoices/[id]",
+      "regex": "^/api/v1/billing/invoices/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/billing/invoices/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/billing/invoices/[id]/cancel",
+      "regex": "^/api/v1/billing/invoices/([^/]+?)/cancel(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/billing/invoices/(?<nxtPid>[^/]+?)/cancel(?:/)?$"
+    },
+    {
+      "page": "/api/v1/consultations/[id]",
+      "regex": "^/api/v1/consultations/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/consultations/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/consultations/[id]/complete",
+      "regex": "^/api/v1/consultations/([^/]+?)/complete(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/consultations/(?<nxtPid>[^/]+?)/complete(?:/)?$"
+    },
+    {
+      "page": "/api/v1/consultations/[id]/draft",
+      "regex": "^/api/v1/consultations/([^/]+?)/draft(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/consultations/(?<nxtPid>[^/]+?)/draft(?:/)?$"
+    },
+    {
+      "page": "/api/v1/consultations/[id]/lab-requests",
+      "regex": "^/api/v1/consultations/([^/]+?)/lab\\-requests(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/consultations/(?<nxtPid>[^/]+?)/lab\\-requests(?:/)?$"
+    },
+    {
+      "page": "/api/v1/consultations/[id]/prescription",
+      "regex": "^/api/v1/consultations/([^/]+?)/prescription(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/consultations/(?<nxtPid>[^/]+?)/prescription(?:/)?$"
+    },
+    {
+      "page": "/api/v1/consultations/[id]/radiology-requests",
+      "regex": "^/api/v1/consultations/([^/]+?)/radiology\\-requests(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/consultations/(?<nxtPid>[^/]+?)/radiology\\-requests(?:/)?$"
+    },
+    {
+      "page": "/api/v1/departments/[id]",
+      "regex": "^/api/v1/departments/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/departments/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/documents/[type]",
+      "regex": "^/api/v1/documents/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtype": "nxtPtype"
+      },
+      "namedRegex": "^/api/v1/documents/(?<nxtPtype>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/documents/[type]/[id]",
+      "regex": "^/api/v1/documents/([^/]+?)/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtype": "nxtPtype",
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/documents/(?<nxtPtype>[^/]+?)/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/laboratory/requests/[id]",
+      "regex": "^/api/v1/laboratory/requests/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/laboratory/requests/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/laboratory/requests/[id]/accept",
+      "regex": "^/api/v1/laboratory/requests/([^/]+?)/accept(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/laboratory/requests/(?<nxtPid>[^/]+?)/accept(?:/)?$"
+    },
+    {
+      "page": "/api/v1/laboratory/requests/[id]/cancel",
+      "regex": "^/api/v1/laboratory/requests/([^/]+?)/cancel(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/laboratory/requests/(?<nxtPid>[^/]+?)/cancel(?:/)?$"
+    },
+    {
+      "page": "/api/v1/laboratory/requests/[id]/collect-sample",
+      "regex": "^/api/v1/laboratory/requests/([^/]+?)/collect\\-sample(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/laboratory/requests/(?<nxtPid>[^/]+?)/collect\\-sample(?:/)?$"
+    },
+    {
+      "page": "/api/v1/laboratory/requests/[id]/complete",
+      "regex": "^/api/v1/laboratory/requests/([^/]+?)/complete(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/laboratory/requests/(?<nxtPid>[^/]+?)/complete(?:/)?$"
+    },
+    {
+      "page": "/api/v1/laboratory/requests/[id]/process",
+      "regex": "^/api/v1/laboratory/requests/([^/]+?)/process(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/laboratory/requests/(?<nxtPid>[^/]+?)/process(?:/)?$"
+    },
+    {
+      "page": "/api/v1/notifications/[id]/read",
+      "regex": "^/api/v1/notifications/([^/]+?)/read(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/notifications/(?<nxtPid>[^/]+?)/read(?:/)?$"
+    },
+    {
+      "page": "/api/v1/patients/[id]",
+      "regex": "^/api/v1/patients/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/patients/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/patients/[id]/billing",
+      "regex": "^/api/v1/patients/([^/]+?)/billing(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/patients/(?<nxtPid>[^/]+?)/billing(?:/)?$"
+    },
+    {
+      "page": "/api/v1/patients/[id]/lab-results",
+      "regex": "^/api/v1/patients/([^/]+?)/lab\\-results(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/patients/(?<nxtPid>[^/]+?)/lab\\-results(?:/)?$"
+    },
+    {
+      "page": "/api/v1/patients/[id]/prescriptions",
+      "regex": "^/api/v1/patients/([^/]+?)/prescriptions(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/patients/(?<nxtPid>[^/]+?)/prescriptions(?:/)?$"
+    },
+    {
+      "page": "/api/v1/patients/[id]/timeline",
+      "regex": "^/api/v1/patients/([^/]+?)/timeline(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/patients/(?<nxtPid>[^/]+?)/timeline(?:/)?$"
+    },
+    {
+      "page": "/api/v1/pharmacy/prescriptions/[id]",
+      "regex": "^/api/v1/pharmacy/prescriptions/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/pharmacy/prescriptions/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/pharmacy/prescriptions/[id]/accept",
+      "regex": "^/api/v1/pharmacy/prescriptions/([^/]+?)/accept(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/pharmacy/prescriptions/(?<nxtPid>[^/]+?)/accept(?:/)?$"
+    },
+    {
+      "page": "/api/v1/pharmacy/prescriptions/[id]/cancel",
+      "regex": "^/api/v1/pharmacy/prescriptions/([^/]+?)/cancel(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/pharmacy/prescriptions/(?<nxtPid>[^/]+?)/cancel(?:/)?$"
+    },
+    {
+      "page": "/api/v1/pharmacy/prescriptions/[id]/dispense",
+      "regex": "^/api/v1/pharmacy/prescriptions/([^/]+?)/dispense(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/pharmacy/prescriptions/(?<nxtPid>[^/]+?)/dispense(?:/)?$"
+    },
+    {
+      "page": "/api/v1/staff/[id]",
+      "regex": "^/api/v1/staff/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/staff/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/staff/[id]/reset-password",
+      "regex": "^/api/v1/staff/([^/]+?)/reset\\-password(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/staff/(?<nxtPid>[^/]+?)/reset\\-password(?:/)?$"
+    },
+    {
+      "page": "/api/v1/visits/[id]",
+      "regex": "^/api/v1/visits/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/visits/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/api/v1/visits/[id]/cancel",
+      "regex": "^/api/v1/visits/([^/]+?)/cancel(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/visits/(?<nxtPid>[^/]+?)/cancel(?:/)?$"
+    },
+    {
+      "page": "/api/v1/visits/[id]/complete",
+      "regex": "^/api/v1/visits/([^/]+?)/complete(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/visits/(?<nxtPid>[^/]+?)/complete(?:/)?$"
+    },
+    {
+      "page": "/api/v1/visits/[id]/refer",
+      "regex": "^/api/v1/visits/([^/]+?)/refer(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/visits/(?<nxtPid>[^/]+?)/refer(?:/)?$"
+    },
+    {
+      "page": "/api/v1/visits/[id]/start",
+      "regex": "^/api/v1/visits/([^/]+?)/start(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/api/v1/visits/(?<nxtPid>[^/]+?)/start(?:/)?$"
+    },
+    {
+      "page": "/consultations/[visitId]",
+      "regex": "^/consultations/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPvisitId": "nxtPvisitId"
+      },
+      "namedRegex": "^/consultations/(?<nxtPvisitId>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/documents/[type]",
+      "regex": "^/documents/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtype": "nxtPtype"
+      },
+      "namedRegex": "^/documents/(?<nxtPtype>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/documents/[type]/[id]",
+      "regex": "^/documents/([^/]+?)/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPtype": "nxtPtype",
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/documents/(?<nxtPtype>[^/]+?)/(?<nxtPid>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/patients/[id]",
+      "regex": "^/patients/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPid": "nxtPid"
+      },
+      "namedRegex": "^/patients/(?<nxtPid>[^/]+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/audit-logs",
+      "regex": "^/audit\\-logs(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/audit\\-logs(?:/)?$"
+    },
+    {
+      "page": "/billing",
+      "regex": "^/billing(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/billing(?:/)?$"
+    },
+    {
+      "page": "/consultations",
+      "regex": "^/consultations(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/consultations(?:/)?$"
+    },
+    {
+      "page": "/dashboard",
+      "regex": "^/dashboard(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/dashboard(?:/)?$"
+    },
+    {
+      "page": "/departments",
+      "regex": "^/departments(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/departments(?:/)?$"
+    },
+    {
+      "page": "/hospital",
+      "regex": "^/hospital(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/hospital(?:/)?$"
+    },
+    {
+      "page": "/laboratory",
+      "regex": "^/laboratory(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/laboratory(?:/)?$"
+    },
+    {
+      "page": "/login",
+      "regex": "^/login(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/login(?:/)?$"
+    },
+    {
+      "page": "/notifications",
+      "regex": "^/notifications(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/notifications(?:/)?$"
+    },
+    {
+      "page": "/patients",
+      "regex": "^/patients(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/patients(?:/)?$"
+    },
+    {
+      "page": "/payments",
+      "regex": "^/payments(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/payments(?:/)?$"
+    },
+    {
+      "page": "/pharmacy",
+      "regex": "^/pharmacy(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/pharmacy(?:/)?$"
+    },
+    {
+      "page": "/radiology",
+      "regex": "^/radiology(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/radiology(?:/)?$"
+    },
+    {
+      "page": "/reports",
+      "regex": "^/reports(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/reports(?:/)?$"
+    },
+    {
+      "page": "/settings",
+      "regex": "^/settings(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/settings(?:/)?$"
+    },
+    {
+      "page": "/staff",
+      "regex": "^/staff(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/staff(?:/)?$"
+    },
+    {
+      "page": "/visits",
+      "regex": "^/visits(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/visits(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSuffix": ".prefetch.rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments"
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
